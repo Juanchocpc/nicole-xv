@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>XV Años - Nicole Gabriela</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- GOOGLE FONTS: Importando Great Vibes -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Paleta de colores personalizada */
+        :root {
+            --color-dorado: #D4AF37;
+            --color-dorado-oscuro: #AA8C2C;
+            --color-rojo: #8B0000;
+            --color-negro: #0a0a0a;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            background-color: var(--color-negro);
+            color: #ffffff;
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+        }
+        
+        /* Fondo principal */
+        .bg-tema {
+            background-color: var(--color-negro);
+            /* Cambiado a textura-fondo.png según la captura del usuario */
+            background-image: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3)), url('textura-fondo.png');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        /* Fondo del Sobre Inicial */
+        .bg-sobre {
+            background-color: var(--color-rojo); /* Color de respaldo */
+            /* Cambiado a fondo-sobre.png según la captura del usuario */
+            background-image: url('fondo-sobre.png');
+            background-size: cover; /* Esto la hace 100% responsive */
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+
+        /* Colores Tailwind extendidos */
+        .text-dorado { color: var(--color-dorado); }
+        .bg-dorado { background-color: var(--color-dorado); }
+        .border-dorado { border-color: var(--color-dorado); }
+        .bg-rojo { background-color: var(--color-rojo); }
+
+        /* Animación del Sobre */
+        .sobre-abierto {
+            transform: translateY(-100vh);
+            transition: transform 1.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            pointer-events: none;
+        }
+
+        /* Efecto Latido Sello */
+        @keyframes latido {
+            0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.7); }
+            70% { transform: scale(1.05); box-shadow: 0 0 0 20px rgba(212, 175, 55, 0); }
+            100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(212, 175, 55, 0); }
+        }
+        .sello-latido {
+            animation: latido 2s infinite;
+        }
+
+        /* Estilo del contador */
+        .caja-numero {
+            background: linear-gradient(145deg, #1a1a1a, #2a2a2a);
+            color: var(--color-dorado);
+            border: 1px solid var(--color-dorado);
+            border-radius: 8px;
+            padding: 10px;
+            font-size: 1.5rem;
+            min-width: 50px;
+            text-align: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+        }
+
+        /* Fuentes decorativas (Actualizado a Great Vibes) */
+        .font-script {
+            font-family: 'Great Vibes', cursive;
+        }
+
+        /* Modales */
+        .modal-activo { display: flex !important; }
+        .loader {
+            border: 4px solid #333;
+            border-top: 4px solid var(--color-dorado);
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+    </style>
+</head>
+<body class="relative">
+
+    <!-- AUDIO (Reemplaza src con 'musica.mp3') -->
+    <audio id="musicaFondo" loop>
+        <source src="musica.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- BOTÓN BILINGÜE FLOTANTE -->
+    <button id="btnIdioma" class="fixed top-4 right-4 z-[60] bg-black border border-dorado text-dorado px-3 py-1 rounded-full text-xs font-bold tracking-widest shadow-lg opacity-0 transition-opacity duration-1000">
+        EN
+    </button>
+
+    <!-- CAPA 1: EL SOBRE -->
+    <div id="pantallaSobre" class="fixed inset-0 z-50 flex items-center justify-center bg-sobre shadow-[inset_0_0_100px_rgba(0,0,0,0.8)]">
+        
+        <!-- EL SELLO (Reemplaza con 'sello-dorado.png') -->
+        <button id="botonSello" class="z-10 w-40 h-40 flex flex-col items-center justify-center rounded-full sello-latido cursor-pointer border-none bg-transparent mt-10">
+            <!-- Si no encuentra la imagen, mostrará este diseño en CSS como respaldo -->
+            <div class="absolute w-36 h-36 bg-yellow-600 rounded-full border-4 border-yellow-800 flex flex-col justify-center items-center shadow-2xl">
+                <span class="text-white font-bold text-sm tracking-widest" data-i18n="sello-top">MIS</span>
+                <span class="text-white font-extrabold text-4xl">15</span>
+                <span class="text-white font-bold text-sm tracking-widest" data-i18n="sello-bot">AÑOS</span>
+            </div>
+            <!-- Intentará cargar la imagen tuya encima -->
+            <img src="sello-dorado.png" alt="Sello" class="absolute inset-0 w-full h-full object-contain" onerror="this.style.display='none'">
+        </button>
+    </div>
+
+    <!-- CAPA 2: LA INVITACIÓN (DISEÑO SCROLL ALARGADO) -->
+    <div id="invitacionPrincipal" class="min-h-screen bg-tema flex flex-col items-center opacity-0 transition-opacity duration-1000 overflow-x-hidden">
+        
+        <!-- SECCIÓN 1: INTRODUCCIÓN -->
+        <div class="w-full flex flex-col items-center justify-center min-h-[80vh] px-4 py-20 relative text-center">
+            <!-- Flores decorativas -->
+            <img src="flores-esquinas.png" class="absolute top-0 right-0 w-40 md:w-56 opacity-80" onerror="this.style.display='none'">
+            <img src="flores-esquinas.png" class="absolute bottom-0 left-0 w-40 md:w-56 opacity-80 transform rotate-180" onerror="this.style.display='none'">
+
+            <!-- Texto Intro con Great Vibes (más grande y sin uppercase) -->
+            <h1 class="text-4xl md:text-5xl text-dorado font-script mb-6 z-10 drop-shadow-md leading-normal" data-i18n="titulo">¡Queremos celebrarlo<br>contigo!</h1>
+            
+            <p class="text-gray-400 tracking-[0.3em] text-xs md:text-sm mb-6 z-10" data-i18n="subtitulo">MIS XV AÑOS</p>
+            
+            <h2 class="text-7xl md:text-8xl text-white mb-10 font-script z-10 drop-shadow-lg" style="text-shadow: 2px 2px 8px rgba(212, 175, 55, 0.4);">Nicole Gabriela</h2>
+            
+            <p class="text-gray-300 text-base md:text-lg leading-relaxed max-w-md px-4 z-10 italic font-light" data-i18n="mensaje">
+                "Hay momentos en la vida que imaginamos, soñamos y esperamos. Uno de esos momentos ha llegado y quiero compartirlo con las personas que más quiero."
+            </p>
+        </div>
+
+        <!-- SECCIÓN 2: CONTADOR REGRESIVO (Con fondo oscurecido para resaltar) -->
+        <div class="w-full flex flex-col items-center justify-center min-h-[80vh] px-4 py-20 bg-black bg-opacity-60 border-y border-dorado backdrop-blur-sm relative">
+            <h3 class="text-2xl md:text-3xl text-dorado font-script mb-12 drop-shadow-md" data-i18n="modal_espera">¡No puedo esperar para celebrar contigo!</h3>
+            
+            <div class="flex space-x-3 md:space-x-6">
+                <div class="flex flex-col items-center">
+                    <div class="flex space-x-1">
+                        <div class="caja-numero text-2xl md:text-4xl px-2 py-3 md:p-4" id="diasDecena">0</div>
+                        <div class="caja-numero text-2xl md:text-4xl px-2 py-3 md:p-4" id="diasUnidad">0</div>
+                    </div>
+                    <span class="text-xs md:text-sm text-gray-400 mt-4 uppercase tracking-widest" data-i18n="dias">Días</span>
+                </div>
+                <span class="text-3xl md:text-5xl text-dorado font-bold mt-2">:</span>
+                <div class="flex flex-col items-center">
+                    <div class="flex space-x-1">
+                        <div class="caja-numero text-2xl md:text-4xl px-2 py-3 md:p-4" id="horasDecena">0</div>
+                        <div class="caja-numero text-2xl md:text-4xl px-2 py-3 md:p-4" id="horasUnidad">0</div>
+                    </div>
+                    <span class="text-xs md:text-sm text-gray-400 mt-4 uppercase tracking-widest" data-i18n="horas">Horas</span>
+                </div>
+                <span class="text-3xl md:text-5xl text-dorado font-bold mt-2">:</span>
+                <div class="flex flex-col items-center">
+                    <div class="flex space-x-1">
+                        <div class="caja-numero text-2xl md:text-4xl px-2 py-3 md:p-4" id="minDecena">0</div>
+                        <div class="caja-numero text-2xl md:text-4xl px-2 py-3 md:p-4" id="minUnidad">0</div>
+                    </div>
+                    <span class="text-xs md:text-sm text-gray-400 mt-4 uppercase tracking-widest" data-i18n="minutos">Mins</span>
+                </div>
+                <span class="text-3xl md:text-5xl text-dorado font-bold mt-2">:</span>
+                <div class="flex flex-col items-center">
+                    <div class="flex space-x-1">
+                        <div class="caja-numero text-2xl md:text-4xl px-2 py-3 md:p-4" id="secDecena">0</div>
+                        <div class="caja-numero text-2xl md:text-4xl px-2 py-3 md:p-4" id="secUnidad">0</div>
+                    </div>
+                    <span class="text-xs md:text-sm text-gray-400 mt-4 uppercase tracking-widest" data-i18n="segundos">Segs</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECCIÓN 3: DETALLES DEL EVENTO -->
+        <div class="w-full flex flex-col items-center justify-center min-h-[80vh] px-4 py-20 text-center relative">
+            
+            <!-- FOTO GIGANTE CON MARCO (Placeholder activo para previsualización) -->
+            <!-- Nota: Cuando estés listo, cambia el 'src' de esta imagen por "quinceanera.png" -->
+            <div class="flex justify-center mb-16 relative z-10 w-full">
+                <img src="quinceanera.png" alt="Quinceañera" class="w-11/12 max-w-md md:max-w-xl h-auto object-contain drop-shadow-[0_0_35px_rgba(212,175,55,0.4)]" onerror="this.style.display='none'">
+            </div>
+
+            <!-- Bloque de Fecha y Hora (Rediseñado en 3 líneas con control de kerning) -->
+            <div class="w-full max-w-sm mx-auto border-t border-b border-dorado py-10 mb-12 relative z-10 flex flex-col items-center justify-center">
+                <p class="text-dorado font-bold tracking-[0.3em] text-lg md:text-xl uppercase mb-1" data-i18n="fecha_dia">SÁBADO,</p>
+                <p class="text-dorado font-bold tracking-widest text-4xl md:text-5xl uppercase my-2 drop-shadow-sm" data-i18n="fecha_mes">13 DE JUNIO,</p>
+                <p class="text-dorado font-bold tracking-[0.3em] text-lg md:text-xl uppercase mt-1 mb-6" data-i18n="fecha_ano">2026</p>
+                
+                <p class="text-gray-300 tracking-[0.2em] text-lg" data-i18n="fecha_hora">A LAS 6:00 PM</p>
+            </div>
+
+            <!-- Dirección / Ubicación (Rediseñado con tipografía bonita) -->
+            <div class="mb-12 z-10">
+                <p class="text-dorado font-script text-5xl md:text-6xl mb-6 drop-shadow-md" data-i18n="titulo_lugar">Ubicación</p>
+                <p class="text-gray-300 text-lg leading-loose tracking-wide">1240 Demoret Rd,<br>Columbus OH, 43204</p>
+            </div>
+
+            <!-- Código de Vestimenta -->
+            <div class="mb-16 z-10">
+                <p class="text-dorado font-bold tracking-widest uppercase mb-4" data-i18n="codigo_vestimenta">Código de Vestimenta</p>
+                <p class="text-gray-300 text-lg" data-i18n="formal">Formal / Elegante</p>
+                <p class="text-sm mt-2 text-gray-500 italic" data-i18n="no_colores">(Reservar color de la quinceañera "ROJO")</p>
+            </div>
+            
+            <!-- BOTONES DISEÑADOS POR EL USUARIO -->
+            <div class="flex flex-col items-center gap-10 w-full max-w-sm relative z-10">
+                
+                <!-- Botón Ubicación (Reemplazar src con 'boton-ubicacion.png') -->
+                <a href="https://maps.google.com/?q=1240+Demoret+Rd,+Columbus+OH,+43204" target="_blank" class="w-full hover:scale-105 transition-transform duration-300">
+                    <img src="boton-ubicacion.png" alt="Ubicación" class="w-full h-auto object-contain drop-shadow-lg" onerror="this.outerHTML='<div class=\'bg-transparent border-2 border-dorado text-dorado py-4 rounded-full font-bold tracking-widest uppercase\'>Ver Ubicación</div>'">
+                </a>
+
+                <!-- Divisor elegante -->
+                <div class="flex items-center w-3/4 mx-auto my-2">
+                    <div class="flex-grow border-t border-gray-700"></div>
+                    <span class="mx-4 text-dorado">♦</span>
+                    <div class="flex-grow border-t border-gray-700"></div>
+                </div>
+
+                <!-- Botón Confirmación / RSVP (Reemplazar src con 'boton-confirmar.png') -->
+                <button onclick="abrirModal()" class="w-full hover:scale-105 transition-transform duration-300">
+                    <img src="boton-confirmar.png" alt="RSVP" class="w-full h-auto object-contain drop-shadow-lg" onerror="this.outerHTML='<div class=\'bg-dorado text-black py-4 rounded-full font-bold tracking-widest uppercase shadow-[0_0_15px_rgba(212,175,55,0.4)]\'>Confirmar Asistencia</div>'">
+                </button>
+
+            </div>
+        </div>
+
+        <div class="w-full py-8 text-center bg-black border-t border-gray-900 mt-10">
+            <p class="text-xs text-gray-600 tracking-widest">DISEÑADO CON ♥ PARA NICOLE</p>
+        </div>
+    </div>
+
+    <!-- MODAL DE RSVP (CONFIRMACIÓN) -->
+    <div id="modalRSVP" class="fixed inset-0 z-[100] bg-black bg-opacity-90 hidden items-center justify-center p-4">
+        <div class="bg-gray-900 border border-dorado rounded-xl w-full max-w-md p-6 relative">
+            <!-- Botón cerrar -->
+            <button onclick="cerrarModal()" class="absolute top-3 right-3 text-gray-400 hover:text-white">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+            </button>
+
+            <h3 class="text-dorado text-xl font-bold mb-4 tracking-widest text-center" data-i18n="modal_titulo">CONFIRMACIÓN</h3>
+            
+            <!-- PASO 1: Buscar Teléfono -->
+            <div id="step1" class="text-center">
+                <p class="text-gray-300 text-sm mb-4" data-i18n="modal_instruccion">Ingresa tu número de teléfono para buscar tu invitación.</p>
+                <input type="tel" id="inputTelefono" placeholder="Ej: 6141234567" class="w-full bg-black border border-gray-600 rounded p-3 text-white text-center mb-4 focus:border-dorado outline-none">
+                <button onclick="verificarInvitado()" class="w-full bg-dorado text-black font-bold py-3 rounded hover:bg-yellow-500 transition" data-i18n="modal_btn_buscar">Buscar Invitación</button>
+                <div id="loading1" class="hidden justify-center mt-4"><div class="loader"></div></div>
+                <p id="errorMsg1" class="text-red-500 text-sm mt-3 hidden"></p>
+            </div>
+
+            <!-- PASO 2: Confirmar Pases -->
+            <div id="step2" class="hidden text-center">
+                <p class="text-lg text-white mb-2"><span data-i18n="modal_hola">¡Hola</span> <strong id="nombreInvitado" class="text-dorado"></strong>!</p>
+                <p class="text-gray-300 text-sm mb-6"><span data-i18n="modal_tienes">Tienes</span> <strong id="pasesTotales" class="text-white text-lg"></strong> <span data-i18n="modal_pases">pases asignados. ¿Asistirás al evento?</span></p>
+                
+                <div class="flex gap-4 justify-center mb-6">
+                    <button onclick="setAsistencia('No')" class="w-1/2 border border-red-500 text-red-500 py-2 rounded hover:bg-red-500 hover:text-white transition" data-i18n="modal_btn_no">No podré</button>
+                    <button onclick="setAsistencia('Sí')" class="w-1/2 bg-dorado text-black py-2 rounded hover:bg-yellow-500 transition font-bold" data-i18n="modal_btn_si">¡Sí, asistiré!</button>
+                </div>
+
+                <div id="divCantidadPases" class="hidden bg-black p-4 rounded border border-gray-700">
+                    <label class="block text-gray-300 text-sm mb-2" data-i18n="modal_cuantos">¿Cuántas personas asistirán en total?</label>
+                    <select id="selectPases" class="w-full bg-gray-800 text-white border border-gray-600 rounded p-2 outline-none mb-4 focus:border-dorado"></select>
+                    <button onclick="enviarConfirmacion()" class="w-full border border-dorado text-dorado font-bold py-2 rounded hover:bg-dorado hover:text-black transition" data-i18n="modal_btn_enviar">Enviar Confirmación</button>
+                </div>
+
+                <div id="loading2" class="hidden justify-center mt-4"><div class="loader"></div></div>
+            </div>
+
+            <!-- PASO 3: Éxito -->
+            <div id="step3" class="hidden text-center py-6">
+                <svg class="w-16 h-16 text-green-500 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                <p class="text-white text-lg font-bold" data-i18n="modal_exito">¡Gracias por responder!</p>
+                <p class="text-gray-400 text-sm mt-2" data-i18n="modal_exito_sub">Hemos guardado tu respuesta.</p>
+                <button onclick="cerrarModal()" class="mt-6 border border-gray-500 text-gray-300 py-2 px-6 rounded hover:bg-gray-800" data-i18n="modal_btn_cerrar">Cerrar</button>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- SCRIPTS -->
+    <script>
+        // ==========================================
+        // 1. SISTEMA BILINGÜE
+        // ==========================================
+        const textos = {
+            es: {
+                "sello-top": "MIS", "sello-bot": "AÑOS",
+                "titulo": "¡Queremos celebrarlo<br>contigo!",
+                "dias": "Días", "horas": "Horas", "minutos": "Mins", "segundos": "Segs",
+                "subtitulo": "MIS XV AÑOS",
+                "mensaje": "\"Hay momentos en la vida que imaginamos, soñamos y esperamos. Uno de esos momentos ha llegado y quiero compartirlo con las personas que más quiero.\"",
+                "modal_espera": "¡No puedo esperar para celebrar contigo!",
+                "fecha_dia": "SÁBADO,",
+                "fecha_mes": "13 DE JUNIO,",
+                "fecha_ano": "2026",
+                "fecha_hora": "A LAS 6:00 PM",
+                "titulo_lugar": "Ubicación",
+                "codigo_vestimenta": "Código de Vestimenta", "formal": "Formal / Elegante", "no_colores": "(Reservar colores de la quinceañera)",
+                "btn_ubicacion": "Ubicación", "btn_confirmar": "Confirmar",
+                "modal_titulo": "CONFIRMACIÓN",
+                "modal_instruccion": "Ingresa tu número de teléfono para buscar tu invitación.",
+                "modal_btn_buscar": "Buscar Invitación",
+                "modal_hola": "¡Hola", "modal_tienes": "Tienes", "modal_pases": "pases asignados. ¿Asistirás al evento?",
+                "modal_btn_no": "No podré", "modal_btn_si": "¡Sí, asistiré!",
+                "modal_cuantos": "¿Cuántas personas asistirán en total?",
+                "modal_btn_enviar": "Enviar Confirmación",
+                "modal_exito": "¡Gracias por responder!", "modal_exito_sub": "Hemos guardado tu respuesta.",
+                "modal_btn_cerrar": "Cerrar"
+            },
+            en: {
+                "sello-top": "MY", "sello-bot": "15th",
+                "titulo": "We want to celebrate<br>with you!",
+                "dias": "Days", "horas": "Hours", "minutos": "Mins", "segundos": "Secs",
+                "subtitulo": "MY 15TH BIRTHDAY",
+                "mensaje": "\"There are moments in life we imagine, dream of, and wait for. One of those moments has arrived and I want to share it with the people I love most.\"",
+                "modal_espera": "Can't wait to celebrate with you!",
+                "fecha_dia": "SATURDAY,",
+                "fecha_mes": "JUNE 13,",
+                "fecha_ano": "2026",
+                "fecha_hora": "AT 6:00 PM",
+                "titulo_lugar": "Location",
+                "codigo_vestimenta": "Dress Code", "formal": "Formal / Elegant", "no_colores": "(Please avoid the Quinceañera's colors)",
+                "btn_ubicacion": "Location", "btn_confirmar": "RSVP",
+                "modal_titulo": "RSVP",
+                "modal_instruccion": "Enter your phone number to find your invitation.",
+                "modal_btn_buscar": "Find Invitation",
+                "modal_hola": "Hello", "modal_tienes": "You have", "modal_pases": "passes. Will you be attending?",
+                "modal_btn_no": "Regretfully No", "modal_btn_si": "Yes, I'll be there!",
+                "modal_cuantos": "How many people will attend?",
+                "modal_btn_enviar": "Submit RSVP",
+                "modal_exito": "Thank you for replying!", "modal_exito_sub": "We have saved your response.",
+                "modal_btn_cerrar": "Close"
+            }
+        };
+
+        let idiomaActual = 'es';
+        const btnIdioma = document.getElementById('btnIdioma');
+
+        function cambiarIdioma() {
+            idiomaActual = idiomaActual === 'es' ? 'en' : 'es';
+            btnIdioma.innerText = idiomaActual === 'es' ? 'EN' : 'ES';
+            
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (textos[idiomaActual][key]) {
+                    el.innerHTML = textos[idiomaActual][key];
+                }
+            });
+        }
+        btnIdioma.addEventListener('click', cambiarIdioma);
+
+        // ==========================================
+        // 2. LÓGICA DEL SOBRE Y CONTADOR
+        // ==========================================
+        const botonSello = document.getElementById('botonSello');
+        const pantallaSobre = document.getElementById('pantallaSobre');
+        const invitacionPrincipal = document.getElementById('invitacionPrincipal');
+        const musicaFondo = document.getElementById('musicaFondo');
+
+        botonSello.addEventListener('click', () => {
+            pantallaSobre.classList.add('sobre-abierto');
+            setTimeout(() => {
+                invitacionPrincipal.classList.remove('opacity-0');
+                btnIdioma.classList.remove('opacity-0');
+            }, 500);
+            musicaFondo.play().catch(e => console.log("Autoplay bloqueado"));
+        });
+
+        const fechaFiesta = new Date("2026-06-13T18:00:00-04:00").getTime(); // Ohio Time
+
+        function actualizarContador() {
+            const ahora = new Date().getTime();
+            const distancia = fechaFiesta - ahora;
+
+            if (distancia < 0) return;
+
+            const dias = Math.floor(distancia / (1000 * 60 * 60 * 24));
+            const horas = Math.floor((distancia % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutos = Math.floor((distancia % (1000 * 60 * 60)) / (1000 * 60));
+            const segundos = Math.floor((distancia % (1000 * 60)) / 1000);
+
+            const sep = (num) => num.toString().padStart(2, '0').split('');
+            
+            document.getElementById('diasDecena').innerText = sep(dias)[0];
+            document.getElementById('diasUnidad').innerText = sep(dias)[1];
+            document.getElementById('horasDecena').innerText = sep(horas)[0];
+            document.getElementById('horasUnidad').innerText = sep(horas)[1];
+            document.getElementById('minDecena').innerText = sep(minutos)[0];
+            document.getElementById('minUnidad').innerText = sep(minutos)[1];
+            document.getElementById('secDecena').innerText = sep(segundos)[0];
+            document.getElementById('secUnidad').innerText = sep(segundos)[1];
+        }
+        setInterval(actualizarContador, 1000);
+        actualizarContador();
+
+        // ==========================================
+        // 3. LÓGICA DEL BACKEND (GOOGLE SHEETS)
+        // ==========================================
+        const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxDSlsOCJZqM45PYDZvCQqtn41s2PaNFp3nIunpjUiBlKQgZKWtR1ZAwp42a0TDwKijXA/exec";
+        
+        let usuarioActual = { telefono: "", pases: 0, asistenciaSeleccionada: "" };
+
+        function abrirModal() { document.getElementById('modalRSVP').classList.add('modal-activo'); }
+        function cerrarModal() { 
+            document.getElementById('modalRSVP').classList.remove('modal-activo'); 
+            // Resetear
+            document.getElementById('step1').classList.remove('hidden');
+            document.getElementById('step2').classList.add('hidden');
+            document.getElementById('step3').classList.add('hidden');
+            document.getElementById('inputTelefono').value = "";
+            document.getElementById('errorMsg1').classList.add('hidden');
+        }
+
+        async function verificarInvitado() {
+            const tel = document.getElementById('inputTelefono').value;
+            const errorMsg = document.getElementById('errorMsg1');
+            const loader = document.getElementById('loading1');
+
+            if(tel.length < 5) {
+                errorMsg.innerText = idiomaActual === 'es' ? "Ingresa un número válido." : "Enter a valid number.";
+                errorMsg.classList.remove('hidden'); return;
+            }
+
+            errorMsg.classList.add('hidden');
+            loader.classList.remove('hidden');
+
+            try {
+                // Usamos text/plain para evitar el Preflight CORS problem en navegadores móviles
+                const response = await fetch(SCRIPT_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify({ action: "verify", telefono: tel })
+                });
+                const result = await response.json();
+
+                if (result.status === "success") {
+                    usuarioActual.telefono = tel;
+                    usuarioActual.pases = parseInt(result.pases);
+                    
+                    document.getElementById('nombreInvitado').innerText = result.nombre;
+                    document.getElementById('pasesTotales').innerText = result.pases;
+                    
+                    // Llenar select de pases
+                    const select = document.getElementById('selectPases');
+                    select.innerHTML = "";
+                    for(let i = 1; i <= usuarioActual.pases; i++) {
+                        select.innerHTML += `<option value="${i}">${i}</option>`;
+                    }
+                    select.value = usuarioActual.pases; // Por defecto el máximo
+
+                    // Cambiar al paso 2
+                    document.getElementById('step1').classList.add('hidden');
+                    document.getElementById('step2').classList.remove('hidden');
+                } else {
+                    errorMsg.innerText = idiomaActual === 'es' ? "Número no encontrado. Intenta de nuevo." : "Number not found. Try again.";
+                    errorMsg.classList.remove('hidden');
+                }
+            } catch (err) {
+                errorMsg.innerText = "Error de conexión.";
+                errorMsg.classList.remove('hidden');
+            }
+            loader.classList.add('hidden');
+        }
+
+        function setAsistencia(valor) {
+            usuarioActual.asistenciaSeleccionada = valor;
+            if (valor === 'Sí') {
+                document.getElementById('divCantidadPases').classList.remove('hidden');
+            } else {
+                document.getElementById('divCantidadPases').classList.add('hidden');
+                enviarConfirmacion(true); // Si es No, envía 0 pases directamente
+            }
+        }
+
+        async function enviarConfirmacion(esRechazo = false) {
+            const loader = document.getElementById('loading2');
+            loader.classList.remove('hidden');
+            document.getElementById('divCantidadPases').classList.add('hidden');
+
+            const pasesConfirmados = esRechazo ? 0 : document.getElementById('selectPases').value;
+            const asisteStr = usuarioActual.asistenciaSeleccionada === 'Sí' ? 'Sí' : 'No';
+
+            try {
+                const response = await fetch(SCRIPT_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify({ 
+                        action: "confirm", 
+                        telefono: usuarioActual.telefono,
+                        asiste: asisteStr,
+                        pases_confirmados: pasesConfirmados
+                    })
+                });
+                const result = await response.json();
+
+                if(result.status === "success") {
+                    document.getElementById('step2').classList.add('hidden');
+                    document.getElementById('step3').classList.remove('hidden');
+                }
+            } catch (err) {
+                alert("Hubo un error guardando tu respuesta. Por favor intenta más tarde.");
+            }
+            loader.classList.add('hidden');
+        }
+    </script>
+</body>
+</html>
