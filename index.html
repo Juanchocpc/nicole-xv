@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>XV Años - Nicole Gabriela</title>
     
     <!-- FAVICON (El icono de la pestaña) -->
@@ -25,19 +25,23 @@
             --color-negro: #0a0a0a;
         }
 
+        /* Evitar scroll horizontal estricto en móviles */
+        html, body {
+            max-width: 100vw;
+            overflow-x: hidden;
+        }
+
         body {
             font-family: 'Georgia', serif;
             background-color: var(--color-negro);
             color: #ffffff;
             margin: 0;
             padding: 0;
-            overflow-x: hidden;
         }
         
         /* Fondo principal */
         .bg-tema {
             background-color: var(--color-negro);
-            /* Cambiado a textura-fondo.png según la captura del usuario */
             background-image: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3)), url('textura-fondo.png');
             background-size: cover;
             background-position: center;
@@ -46,10 +50,9 @@
 
         /* Fondo del Sobre Inicial */
         .bg-sobre {
-            background-color: var(--color-rojo); /* Color de respaldo */
-            /* Cambiado a fondo-sobre.png según la captura del usuario */
+            background-color: var(--color-rojo); 
             background-image: url('fondo-sobre.png');
-            background-size: cover; /* Esto la hace 100% responsive */
+            background-size: cover; 
             background-position: center;
             background-repeat: no-repeat;
         }
@@ -70,27 +73,23 @@
         /* Efecto Latido Sello */
         @keyframes latido {
             0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.7); }
-            70% { transform: scale(1.05); box-shadow: 0 0 0 20px rgba(212, 175, 55, 0); }
+            70% { transform: scale(1.05); box-shadow: 0 0 0 15px rgba(212, 175, 55, 0); }
             100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(212, 175, 55, 0); }
         }
         .sello-latido {
             animation: latido 2s infinite;
         }
 
-        /* Estilo del contador */
+        /* Estilo del contador (Optimizado para móvil) */
         .caja-numero {
             background: linear-gradient(145deg, #1a1a1a, #2a2a2a);
             color: var(--color-dorado);
             border: 1px solid var(--color-dorado);
-            border-radius: 8px;
-            padding: 10px;
-            font-size: 1.5rem;
-            min-width: 50px;
-            text-align: center;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+            border-radius: 6px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.4);
         }
 
-        /* Fuentes decorativas (Actualizado a Great Vibes) */
+        /* Fuentes decorativas */
         .font-script {
             font-family: 'Great Vibes', cursive;
         }
@@ -110,7 +109,7 @@
 </head>
 <body class="relative">
 
-    <!-- AUDIO (Reemplaza src con 'musica.mp3') -->
+    <!-- AUDIO -->
     <audio id="musicaFondo" loop>
         <source src="musica.mp3" type="audio/mpeg">
     </audio>
@@ -123,148 +122,158 @@
     <!-- CAPA 1: EL SOBRE -->
     <div id="pantallaSobre" class="fixed inset-0 z-50 flex items-center justify-center bg-sobre shadow-[inset_0_0_100px_rgba(0,0,0,0.8)]">
         
-        <!-- EL SELLO (Reemplaza con 'sello-dorado.png') -->
-        <button id="botonSello" class="z-10 w-40 h-40 flex flex-col items-center justify-center rounded-full sello-latido cursor-pointer border-none bg-transparent mt-10">
-            <!-- Si no encuentra la imagen, mostrará este diseño en CSS como respaldo -->
-            <div class="absolute w-36 h-36 bg-yellow-600 rounded-full border-4 border-yellow-800 flex flex-col justify-center items-center shadow-2xl">
-                <span class="text-white font-bold text-sm tracking-widest" data-i18n="sello-top">MIS</span>
-                <span class="text-white font-extrabold text-4xl">15</span>
-                <span class="text-white font-bold text-sm tracking-widest" data-i18n="sello-bot">AÑOS</span>
+        <!-- EL SELLO -->
+        <button id="botonSello" class="z-10 w-36 h-36 md:w-48 md:h-48 flex flex-col items-center justify-center rounded-full sello-latido cursor-pointer border-none bg-transparent">
+            <!-- Respaldo CSS -->
+            <div class="absolute w-32 h-32 md:w-40 md:h-40 bg-yellow-600 rounded-full border-4 border-yellow-800 flex flex-col justify-center items-center shadow-2xl">
+                <span class="text-white font-bold text-xs md:text-sm tracking-widest" data-i18n="sello-top">MIS</span>
+                <span class="text-white font-extrabold text-3xl md:text-4xl">15</span>
+                <span class="text-white font-bold text-xs md:text-sm tracking-widest" data-i18n="sello-bot">AÑOS</span>
             </div>
-            <!-- Intentará cargar la imagen tuya encima -->
+            <!-- Tu Imagen -->
             <img src="sello-dorado.png" alt="Sello" class="absolute inset-0 w-full h-full object-contain" onerror="this.style.display='none'">
         </button>
     </div>
 
-    <!-- CAPA 2: LA INVITACIÓN (DISEÑO SCROLL ALARGADO) -->
-    <div id="invitacionPrincipal" class="min-h-screen bg-tema flex flex-col items-center opacity-0 transition-opacity duration-1000 overflow-x-hidden">
+    <!-- CAPA 2: LA INVITACIÓN -->
+    <div id="invitacionPrincipal" class="min-h-screen w-full bg-tema flex flex-col items-center opacity-0 transition-opacity duration-1000 overflow-x-hidden">
         
         <!-- SECCIÓN 1: INTRODUCCIÓN -->
-        <div class="w-full flex flex-col items-center justify-center min-h-[80vh] px-4 py-20 relative text-center">
-            <!-- Flores decorativas -->
-            <img src="flores-esquinas.png" class="absolute top-0 right-0 w-40 md:w-56 opacity-80" onerror="this.style.display='none'">
-            <img src="flores-esquinas.png" class="absolute bottom-0 left-0 w-40 md:w-56 opacity-80 transform rotate-180" onerror="this.style.display='none'">
+        <div class="w-full flex flex-col items-center justify-center min-h-[80vh] px-4 py-16 md:py-20 relative text-center">
+            <!-- Flores -->
+            <img src="flores-esquinas.png" class="absolute top-0 right-0 w-32 md:w-56 opacity-80" onerror="this.style.display='none'">
+            <img src="flores-esquinas.png" class="absolute bottom-0 left-0 w-32 md:w-56 opacity-80 transform rotate-180" onerror="this.style.display='none'">
 
-            <!-- Texto Intro con Great Vibes (más grande y sin uppercase) -->
-            <h1 class="text-4xl md:text-5xl text-dorado font-script mb-6 z-10 drop-shadow-md leading-normal" data-i18n="titulo">¡Queremos celebrarlo<br>contigo!</h1>
+            <!-- Textos ajustados en tamaño para móvil -->
+            <h1 class="text-3xl md:text-5xl text-dorado font-script mb-4 md:mb-6 z-10 drop-shadow-md leading-normal" data-i18n="titulo">¡Queremos celebrarlo<br>contigo!</h1>
             
-            <p class="text-gray-400 tracking-[0.3em] text-xs md:text-sm mb-6 z-10" data-i18n="subtitulo">MIS XV AÑOS</p>
+            <p class="text-gray-400 tracking-[0.2em] md:tracking-[0.3em] text-xs md:text-sm mb-6 z-10" data-i18n="subtitulo">MIS XV AÑOS</p>
             
-            <h2 class="text-7xl md:text-8xl text-white mb-10 font-script z-10 drop-shadow-lg" style="text-shadow: 2px 2px 8px rgba(212, 175, 55, 0.4);">Nicole Gabriela</h2>
+            <h2 class="text-6xl md:text-8xl text-white mb-8 md:mb-10 font-script z-10 drop-shadow-lg" style="text-shadow: 2px 2px 8px rgba(212, 175, 55, 0.4);">Nicole Gabriela</h2>
             
-            <p class="text-gray-300 text-base md:text-lg leading-relaxed max-w-md px-4 z-10 italic font-light" data-i18n="mensaje">
+            <p class="text-gray-300 text-sm md:text-lg leading-relaxed max-w-sm md:max-w-md px-2 md:px-4 z-10 italic font-light" data-i18n="mensaje">
                 "Hay momentos en la vida que imaginamos, soñamos y esperamos. Uno de esos momentos ha llegado y quiero compartirlo con las personas que más quiero."
             </p>
         </div>
 
-        <!-- SECCIÓN 2: CONTADOR REGRESIVO (Con fondo oscurecido para resaltar) -->
-        <div class="w-full flex flex-col items-center justify-center min-h-[80vh] px-4 py-20 bg-black bg-opacity-60 border-y border-dorado backdrop-blur-sm relative">
-            <h3 class="text-2xl md:text-3xl text-dorado font-script mb-12 drop-shadow-md" data-i18n="modal_espera">¡No puedo esperar para celebrar contigo!</h3>
+        <!-- SECCIÓN 2: CONTADOR REGRESIVO -->
+        <div class="w-full flex flex-col items-center justify-center min-h-[80vh] px-2 md:px-4 py-16 md:py-20 bg-black bg-opacity-60 border-y border-dorado backdrop-blur-sm relative">
+            <h3 class="text-xl md:text-3xl text-dorado font-script mb-10 drop-shadow-md text-center px-4" data-i18n="modal_espera">¡No puedo esperar para celebrar contigo!</h3>
             
-            <div class="flex space-x-3 md:space-x-6">
+            <!-- CONTENEDOR FLEX PRINCIPAL DEL CONTADOR -->
+            <div class="flex items-start justify-center space-x-1 md:space-x-6 w-full max-w-full">
+                
+                <!-- DÍAS -->
                 <div class="flex flex-col items-center">
-                    <div class="flex space-x-1">
-                        <div class="caja-numero text-2xl md:text-4xl px-2 py-3 md:p-4" id="diasDecena">0</div>
-                        <div class="caja-numero text-2xl md:text-4xl px-2 py-3 md:p-4" id="diasUnidad">0</div>
+                    <div class="flex space-x-1 md:space-x-2">
+                        <div class="caja-numero flex items-center justify-center text-xl md:text-4xl w-7 h-10 md:w-14 md:h-16 font-bold" id="diasDecena">0</div>
+                        <div class="caja-numero flex items-center justify-center text-xl md:text-4xl w-7 h-10 md:w-14 md:h-16 font-bold" id="diasUnidad">0</div>
                     </div>
-                    <span class="text-xs md:text-sm text-gray-400 mt-4 uppercase tracking-widest" data-i18n="dias">Días</span>
+                    <span class="text-[9px] md:text-sm text-gray-400 mt-2 md:mt-3 uppercase tracking-widest" data-i18n="dias">Días</span>
                 </div>
-                <span class="text-3xl md:text-5xl text-dorado font-bold mt-2">:</span>
+                
+                <span class="text-xl md:text-5xl text-dorado font-bold mt-1 md:mt-2 mx-0.5 md:mx-2">:</span>
+                
+                <!-- HORAS -->
                 <div class="flex flex-col items-center">
-                    <div class="flex space-x-1">
-                        <div class="caja-numero text-2xl md:text-4xl px-2 py-3 md:p-4" id="horasDecena">0</div>
-                        <div class="caja-numero text-2xl md:text-4xl px-2 py-3 md:p-4" id="horasUnidad">0</div>
+                    <div class="flex space-x-1 md:space-x-2">
+                        <div class="caja-numero flex items-center justify-center text-xl md:text-4xl w-7 h-10 md:w-14 md:h-16 font-bold" id="horasDecena">0</div>
+                        <div class="caja-numero flex items-center justify-center text-xl md:text-4xl w-7 h-10 md:w-14 md:h-16 font-bold" id="horasUnidad">0</div>
                     </div>
-                    <span class="text-xs md:text-sm text-gray-400 mt-4 uppercase tracking-widest" data-i18n="horas">Horas</span>
+                    <span class="text-[9px] md:text-sm text-gray-400 mt-2 md:mt-3 uppercase tracking-widest" data-i18n="horas">Horas</span>
                 </div>
-                <span class="text-3xl md:text-5xl text-dorado font-bold mt-2">:</span>
+                
+                <span class="text-xl md:text-5xl text-dorado font-bold mt-1 md:mt-2 mx-0.5 md:mx-2">:</span>
+                
+                <!-- MINUTOS -->
                 <div class="flex flex-col items-center">
-                    <div class="flex space-x-1">
-                        <div class="caja-numero text-2xl md:text-4xl px-2 py-3 md:p-4" id="minDecena">0</div>
-                        <div class="caja-numero text-2xl md:text-4xl px-2 py-3 md:p-4" id="minUnidad">0</div>
+                    <div class="flex space-x-1 md:space-x-2">
+                        <div class="caja-numero flex items-center justify-center text-xl md:text-4xl w-7 h-10 md:w-14 md:h-16 font-bold" id="minDecena">0</div>
+                        <div class="caja-numero flex items-center justify-center text-xl md:text-4xl w-7 h-10 md:w-14 md:h-16 font-bold" id="minUnidad">0</div>
                     </div>
-                    <span class="text-xs md:text-sm text-gray-400 mt-4 uppercase tracking-widest" data-i18n="minutos">Mins</span>
+                    <span class="text-[9px] md:text-sm text-gray-400 mt-2 md:mt-3 uppercase tracking-widest" data-i18n="minutos">Mins</span>
                 </div>
-                <span class="text-3xl md:text-5xl text-dorado font-bold mt-2">:</span>
+                
+                <span class="text-xl md:text-5xl text-dorado font-bold mt-1 md:mt-2 mx-0.5 md:mx-2">:</span>
+                
+                <!-- SEGUNDOS -->
                 <div class="flex flex-col items-center">
-                    <div class="flex space-x-1">
-                        <div class="caja-numero text-2xl md:text-4xl px-2 py-3 md:p-4" id="secDecena">0</div>
-                        <div class="caja-numero text-2xl md:text-4xl px-2 py-3 md:p-4" id="secUnidad">0</div>
+                    <div class="flex space-x-1 md:space-x-2">
+                        <div class="caja-numero flex items-center justify-center text-xl md:text-4xl w-7 h-10 md:w-14 md:h-16 font-bold" id="secDecena">0</div>
+                        <div class="caja-numero flex items-center justify-center text-xl md:text-4xl w-7 h-10 md:w-14 md:h-16 font-bold" id="secUnidad">0</div>
                     </div>
-                    <span class="text-xs md:text-sm text-gray-400 mt-4 uppercase tracking-widest" data-i18n="segundos">Segs</span>
+                    <span class="text-[9px] md:text-sm text-gray-400 mt-2 md:mt-3 uppercase tracking-widest" data-i18n="segundos">Segs</span>
                 </div>
             </div>
         </div>
 
         <!-- SECCIÓN 3: DETALLES DEL EVENTO -->
-        <div class="w-full flex flex-col items-center justify-center min-h-[80vh] px-4 py-20 text-center relative">
+        <div class="w-full flex flex-col items-center justify-center min-h-[80vh] px-4 py-16 md:py-20 text-center relative">
             
-            <!-- FOTO GIGANTE CON MARCO -->
-            <div class="flex justify-center mb-16 relative z-10 w-full">
-                <img src="quinceanera.jpg" alt="Quinceañera" class="w-11/12 max-w-md md:max-w-xl h-auto object-contain drop-shadow-[0_0_35px_rgba(212,175,55,0.4)]" onerror="this.style.display='none'">
+            <!-- FOTO GIGANTE -->
+            <div class="flex justify-center mb-12 relative z-10 w-full">
+                <img src="quinceanera.png" alt="Quinceañera" class="w-full max-w-[280px] sm:max-w-md md:max-w-xl h-auto object-contain drop-shadow-[0_0_25px_rgba(212,175,55,0.4)]" onerror="this.style.display='none'">
             </div>
 
-            <!-- Bloque de Fecha y Hora (Rediseñado en 3 líneas con control de kerning) -->
-            <div class="w-full max-w-sm mx-auto border-t border-b border-dorado py-10 mb-12 relative z-10 flex flex-col items-center justify-center">
-                <p class="text-dorado font-bold tracking-[0.3em] text-lg md:text-xl uppercase mb-1" data-i18n="fecha_dia">SÁBADO,</p>
-                <p class="text-dorado font-bold tracking-widest text-4xl md:text-5xl uppercase my-2 drop-shadow-sm" data-i18n="fecha_mes">13 DE JUNIO,</p>
-                <p class="text-dorado font-bold tracking-[0.3em] text-lg md:text-xl uppercase mt-1 mb-6" data-i18n="fecha_ano">2026</p>
+            <!-- Bloque de Fecha -->
+            <div class="w-full max-w-[300px] md:max-w-sm mx-auto border-t border-b border-dorado py-8 md:py-10 mb-12 relative z-10 flex flex-col items-center justify-center">
+                <p class="text-dorado font-bold tracking-[0.2em] md:tracking-[0.3em] text-base md:text-xl uppercase mb-1" data-i18n="fecha_dia">SÁBADO,</p>
+                <p class="text-dorado font-bold tracking-widest text-3xl md:text-5xl uppercase my-2 drop-shadow-sm w-full whitespace-nowrap" data-i18n="fecha_mes">13 DE JUNIO,</p>
+                <p class="text-dorado font-bold tracking-[0.2em] md:tracking-[0.3em] text-base md:text-xl uppercase mt-1 mb-5" data-i18n="fecha_ano">2026</p>
                 
-                <p class="text-gray-300 tracking-[0.2em] text-lg" data-i18n="fecha_hora">A LAS 6:00 PM</p>
+                <p class="text-gray-300 tracking-[0.1em] md:tracking-[0.2em] text-base md:text-lg" data-i18n="fecha_hora">A LAS 6:00 PM</p>
             </div>
 
-            <!-- Dirección / Ubicación (Rediseñado con tipografía bonita) -->
-            <div class="mb-12 z-10">
-                <p class="text-dorado font-script text-5xl md:text-6xl mb-6 drop-shadow-md" data-i18n="titulo_lugar">Ubicación</p>
-                <p class="text-gray-300 text-lg leading-loose tracking-wide">1240 Demoret Rd,<br>Columbus OH, 43204</p>
+            <!-- Dirección -->
+            <div class="mb-10 z-10 px-2">
+                <p class="text-dorado font-script text-4xl md:text-6xl mb-4 drop-shadow-md" data-i18n="titulo_lugar">Ubicación</p>
+                <p class="text-gray-300 text-base md:text-lg leading-loose tracking-wide">1240 Demoret Rd,<br>Columbus OH, 43204</p>
             </div>
 
             <!-- Código de Vestimenta -->
-            <div class="mb-16 z-10">
-                <p class="text-dorado font-bold tracking-widest uppercase mb-4" data-i18n="codigo_vestimenta">Código de Vestimenta</p>
-                <p class="text-gray-300 text-lg" data-i18n="formal">Formal / Elegante</p>
-                <p class="text-sm mt-2 text-gray-500 italic" data-i18n="no_colores">(Reservar color de la quinceañera "ROJO")</p>
+            <div class="mb-14 z-10 px-2">
+                <p class="text-dorado font-bold tracking-widest uppercase mb-3 text-sm md:text-base" data-i18n="codigo_vestimenta">Código de Vestimenta</p>
+                <p class="text-gray-300 text-base md:text-lg" data-i18n="formal">Formal / Elegante</p>
+                <p class="text-xs md:text-sm mt-2 text-gray-500 italic" data-i18n="no_colores">(Reservar color de la quinceañera "ROJO")</p>
             </div>
             
-            <!-- BOTONES DISEÑADOS POR EL USUARIO -->
-            <div class="flex flex-col items-center gap-10 w-full max-w-sm relative z-10">
+            <!-- BOTONES -->
+            <div class="flex flex-col items-center gap-8 md:gap-10 w-full max-w-[280px] md:max-w-sm relative z-10">
                 
-                <!-- Botón Ubicación (Reemplazar src con 'boton-ubicacion.png') -->
+                <!-- Botón Ubicación -->
                 <a href="https://maps.google.com/?q=1240+Demoret+Rd,+Columbus+OH,+43204" target="_blank" class="w-full hover:scale-105 transition-transform duration-300">
-                    <img src="boton-ubicacion.png" alt="Ubicación" class="w-full h-auto object-contain drop-shadow-lg" onerror="this.outerHTML='<div class=\'bg-transparent border-2 border-dorado text-dorado py-4 rounded-full font-bold tracking-widest uppercase\'>Ver Ubicación</div>'">
+                    <img src="boton-ubicacion.png" alt="Ubicación" class="w-full h-auto object-contain drop-shadow-lg" onerror="this.outerHTML='<div class=\'bg-transparent border-2 border-dorado text-dorado py-4 rounded-full font-bold tracking-widest uppercase text-sm\'>Ver Ubicación</div>'">
                 </a>
 
-                <!-- Divisor elegante -->
-                <div class="flex items-center w-3/4 mx-auto my-2">
+                <!-- Divisor -->
+                <div class="flex items-center w-3/4 mx-auto">
                     <div class="flex-grow border-t border-gray-700"></div>
-                    <span class="mx-4 text-dorado">♦</span>
+                    <span class="mx-4 text-dorado text-sm">♦</span>
                     <div class="flex-grow border-t border-gray-700"></div>
                 </div>
 
-                <!-- Botón Confirmación / RSVP (Reemplazar src con 'boton-confirmar.png') -->
+                <!-- Botón Confirmación / RSVP -->
                 <button onclick="abrirModal()" class="w-full hover:scale-105 transition-transform duration-300">
-                    <img src="boton-confirmar.png" alt="RSVP" class="w-full h-auto object-contain drop-shadow-lg" onerror="this.outerHTML='<div class=\'bg-dorado text-black py-4 rounded-full font-bold tracking-widest uppercase shadow-[0_0_15px_rgba(212,175,55,0.4)]\'>Confirmar Asistencia</div>'">
+                    <img src="boton-confirmar.png" alt="RSVP" class="w-full h-auto object-contain drop-shadow-lg" onerror="this.outerHTML='<div class=\'bg-dorado text-black py-4 rounded-full font-bold tracking-widest uppercase text-sm shadow-[0_0_15px_rgba(212,175,55,0.4)]\'>Confirmar Asistencia</div>'">
                 </button>
 
             </div>
         </div>
 
-        <div class="w-full py-8 text-center bg-black border-t border-gray-900 mt-10">
-            <p class="text-xs text-gray-600 tracking-widest">DISEÑADO CON ♥ PARA NICOLE</p>
+        <div class="w-full py-6 text-center bg-black border-t border-gray-900 mt-6">
+            <p class="text-[10px] md:text-xs text-gray-600 tracking-widest">DISEÑADO CON ♥ PARA NICOLE</p>
         </div>
     </div>
 
-    <!-- MODAL DE RSVP (CONFIRMACIÓN) -->
-    <div id="modalRSVP" class="fixed inset-0 z-[100] bg-black bg-opacity-90 hidden items-center justify-center p-4">
+    <!-- MODAL DE RSVP -->
+    <div id="modalRSVP" class="fixed inset-0 z-[100] bg-black bg-opacity-95 hidden items-center justify-center p-4">
         <div class="bg-gray-900 border border-dorado rounded-xl w-full max-w-md p-6 relative">
-            <!-- Botón cerrar -->
             <button onclick="cerrarModal()" class="absolute top-3 right-3 text-gray-400 hover:text-white">
                 <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
             </button>
 
-            <h3 class="text-dorado text-xl font-bold mb-4 tracking-widest text-center" data-i18n="modal_titulo">CONFIRMACIÓN</h3>
+            <h3 class="text-dorado text-lg md:text-xl font-bold mb-4 tracking-widest text-center" data-i18n="modal_titulo">CONFIRMACIÓN</h3>
             
-            <!-- PASO 1: Buscar Teléfono -->
             <div id="step1" class="text-center">
                 <p class="text-gray-300 text-sm mb-4" data-i18n="modal_instruccion">Ingresa tu número de teléfono para buscar tu invitación.</p>
                 <input type="tel" id="inputTelefono" placeholder="Ej: 6141234567" class="w-full bg-black border border-gray-600 rounded p-3 text-white text-center mb-4 focus:border-dorado outline-none">
@@ -273,7 +282,6 @@
                 <p id="errorMsg1" class="text-red-500 text-sm mt-3 hidden"></p>
             </div>
 
-            <!-- PASO 2: Confirmar Pases -->
             <div id="step2" class="hidden text-center">
                 <p class="text-lg text-white mb-2"><span data-i18n="modal_hola">¡Hola</span> <strong id="nombreInvitado" class="text-dorado"></strong>!</p>
                 <p class="text-gray-300 text-sm mb-6"><span data-i18n="modal_tienes">Tienes</span> <strong id="pasesTotales" class="text-white text-lg"></strong> <span data-i18n="modal_pases">pases asignados. ¿Asistirás al evento?</span></p>
@@ -292,7 +300,6 @@
                 <div id="loading2" class="hidden justify-center mt-4"><div class="loader"></div></div>
             </div>
 
-            <!-- PASO 3: Éxito -->
             <div id="step3" class="hidden text-center py-6">
                 <svg class="w-16 h-16 text-green-500 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
                 <p class="text-white text-lg font-bold" data-i18n="modal_exito">¡Gracias por responder!</p>
@@ -302,12 +309,7 @@
         </div>
     </div>
 
-
-    <!-- SCRIPTS -->
     <script>
-        // ==========================================
-        // 1. SISTEMA BILINGÜE
-        // ==========================================
         const textos = {
             es: {
                 "sello-top": "MIS", "sello-bot": "AÑOS",
@@ -321,7 +323,7 @@
                 "fecha_ano": "2026",
                 "fecha_hora": "A LAS 6:00 PM",
                 "titulo_lugar": "Ubicación",
-                "codigo_vestimenta": "Código de Vestimenta", "formal": "Formal / Elegante", "no_colores": "(Reservar colores de la quinceañera)",
+                "codigo_vestimenta": "Código de Vestimenta", "formal": "Formal / Elegante", "no_colores": "(Reservar color de la quinceañera \"ROJO\")",
                 "btn_ubicacion": "Ubicación", "btn_confirmar": "Confirmar",
                 "modal_titulo": "CONFIRMACIÓN",
                 "modal_instruccion": "Ingresa tu número de teléfono para buscar tu invitación.",
@@ -375,9 +377,6 @@
         }
         btnIdioma.addEventListener('click', cambiarIdioma);
 
-        // ==========================================
-        // 2. LÓGICA DEL SOBRE Y CONTADOR
-        // ==========================================
         const botonSello = document.getElementById('botonSello');
         const pantallaSobre = document.getElementById('pantallaSobre');
         const invitacionPrincipal = document.getElementById('invitacionPrincipal');
@@ -392,7 +391,7 @@
             musicaFondo.play().catch(e => console.log("Autoplay bloqueado"));
         });
 
-        const fechaFiesta = new Date("2026-06-13T18:00:00-04:00").getTime(); // Ohio Time
+        const fechaFiesta = new Date("2026-06-13T18:00:00-04:00").getTime(); 
 
         function actualizarContador() {
             const ahora = new Date().getTime();
@@ -419,17 +418,12 @@
         setInterval(actualizarContador, 1000);
         actualizarContador();
 
-        // ==========================================
-        // 3. LÓGICA DEL BACKEND (GOOGLE SHEETS)
-        // ==========================================
         const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxDSlsOCJZqM45PYDZvCQqtn41s2PaNFp3nIunpjUiBlKQgZKWtR1ZAwp42a0TDwKijXA/exec";
-        
         let usuarioActual = { telefono: "", pases: 0, asistenciaSeleccionada: "" };
 
         function abrirModal() { document.getElementById('modalRSVP').classList.add('modal-activo'); }
         function cerrarModal() { 
             document.getElementById('modalRSVP').classList.remove('modal-activo'); 
-            // Resetear
             document.getElementById('step1').classList.remove('hidden');
             document.getElementById('step2').classList.add('hidden');
             document.getElementById('step3').classList.add('hidden');
@@ -451,7 +445,6 @@
             loader.classList.remove('hidden');
 
             try {
-                // Usamos text/plain para evitar el Preflight CORS problem en navegadores móviles
                 const response = await fetch(SCRIPT_URL, {
                     method: 'POST',
                     headers: { 'Content-Type': 'text/plain;charset=utf-8' },
@@ -466,15 +459,13 @@
                     document.getElementById('nombreInvitado').innerText = result.nombre;
                     document.getElementById('pasesTotales').innerText = result.pases;
                     
-                    // Llenar select de pases
                     const select = document.getElementById('selectPases');
                     select.innerHTML = "";
                     for(let i = 1; i <= usuarioActual.pases; i++) {
                         select.innerHTML += `<option value="${i}">${i}</option>`;
                     }
-                    select.value = usuarioActual.pases; // Por defecto el máximo
+                    select.value = usuarioActual.pases; 
 
-                    // Cambiar al paso 2
                     document.getElementById('step1').classList.add('hidden');
                     document.getElementById('step2').classList.remove('hidden');
                 } else {
@@ -494,7 +485,7 @@
                 document.getElementById('divCantidadPases').classList.remove('hidden');
             } else {
                 document.getElementById('divCantidadPases').classList.add('hidden');
-                enviarConfirmacion(true); // Si es No, envía 0 pases directamente
+                enviarConfirmacion(true); 
             }
         }
 
