@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
@@ -114,9 +114,9 @@
         <source src="musica.mp3" type="audio/mpeg">
     </audio>
 
-    <!-- BOTÓN BILINGÜE FLOTANTE -->
-    <button id="btnIdioma" class="fixed top-4 right-4 z-[60] bg-black border border-dorado text-dorado px-3 py-1 rounded-full text-xs font-bold tracking-widest shadow-lg opacity-0 transition-opacity duration-1000">
-        EN
+    <!-- BOTÓN BILINGÜE FLOTANTE (Ahora es más grande y muestra palabra completa) -->
+    <button id="btnIdioma" class="fixed top-4 right-4 z-[60] bg-black border border-dorado text-dorado px-4 py-2 rounded-full text-sm font-bold tracking-widest shadow-lg opacity-0 transition-opacity duration-1000 uppercase">
+        ESPAÑOL
     </button>
 
     <!-- CAPA 1: EL SOBRE -->
@@ -126,9 +126,9 @@
         <button id="botonSello" class="z-10 w-36 h-36 md:w-48 md:h-48 flex flex-col items-center justify-center rounded-full sello-latido cursor-pointer border-none bg-transparent">
             <!-- Respaldo CSS -->
             <div class="absolute w-32 h-32 md:w-40 md:h-40 bg-yellow-600 rounded-full border-4 border-yellow-800 flex flex-col justify-center items-center shadow-2xl">
-                <span class="text-white font-bold text-xs md:text-sm tracking-widest" data-i18n="sello-top">MIS</span>
-                <span class="text-white font-extrabold text-3xl md:text-4xl">15</span>
-                <span class="text-white font-bold text-xs md:text-sm tracking-widest" data-i18n="sello-bot">AÑOS</span>
+                <span class="text-white font-bold text-xs md:text-sm tracking-widest" data-i18n="sello-top">MY</span>
+                <span class="text-white font-extrabold text-3xl md:text-4xl">15th</span>
+                <span class="text-white font-bold text-xs md:text-sm tracking-widest" data-i18n="sello-bot"></span>
             </div>
             <!-- Tu Imagen -->
             <img src="sello-dorado.png" alt="Sello" class="absolute inset-0 w-full h-full object-contain" onerror="this.style.display='none'">
@@ -138,27 +138,27 @@
     <!-- CAPA 2: LA INVITACIÓN -->
     <div id="invitacionPrincipal" class="min-h-screen w-full bg-tema flex flex-col items-center opacity-0 transition-opacity duration-1000 overflow-x-hidden">
         
-        <!-- SECCIÓN 1: INTRODUCCIÓN -->
+        <!-- SECCIÓN 1: INTRODUCCIÓN (Textos por defecto en Inglés) -->
         <div class="w-full flex flex-col items-center justify-center min-h-[80vh] px-4 py-16 md:py-20 relative text-center">
             <!-- Flores -->
             <img src="flores-esquinas.png" class="absolute top-0 right-0 w-32 md:w-56 opacity-80" onerror="this.style.display='none'">
             <img src="flores-esquinas.png" class="absolute bottom-0 left-0 w-32 md:w-56 opacity-80 transform rotate-180" onerror="this.style.display='none'">
 
             <!-- Textos ajustados en tamaño para móvil -->
-            <h1 class="text-3xl md:text-5xl text-dorado font-script mb-4 md:mb-6 z-10 drop-shadow-md leading-normal" data-i18n="titulo">¡Queremos celebrarlo<br>contigo!</h1>
+            <h1 class="text-3xl md:text-5xl text-dorado font-script mb-4 md:mb-6 z-10 drop-shadow-md leading-normal" data-i18n="titulo">We want to celebrate<br>with you!</h1>
             
-            <p class="text-gray-400 tracking-[0.2em] md:tracking-[0.3em] text-xs md:text-sm mb-6 z-10" data-i18n="subtitulo">MIS XV AÑOS</p>
+            <p class="text-gray-400 tracking-[0.2em] md:tracking-[0.3em] text-xs md:text-sm mb-6 z-10 uppercase" data-i18n="subtitulo">MY 15TH BIRTHDAY</p>
             
             <h2 class="text-6xl md:text-8xl text-white mb-8 md:mb-10 font-script z-10 drop-shadow-lg" style="text-shadow: 2px 2px 8px rgba(212, 175, 55, 0.4);">Nicole Gabriela</h2>
             
             <p class="text-gray-300 text-sm md:text-lg leading-relaxed max-w-sm md:max-w-md px-2 md:px-4 z-10 italic font-light" data-i18n="mensaje">
-                "Hay momentos en la vida que imaginamos, soñamos y esperamos. Uno de esos momentos ha llegado y quiero compartirlo con las personas que más quiero."
+                "There are moments in life we imagine, dream of, and wait for. One of those moments has arrived and I want to share it with the people I love most."
             </p>
         </div>
 
         <!-- SECCIÓN 2: CONTADOR REGRESIVO -->
         <div class="w-full flex flex-col items-center justify-center min-h-[80vh] px-2 md:px-4 py-16 md:py-20 bg-black bg-opacity-60 border-y border-dorado backdrop-blur-sm relative">
-            <h3 class="text-xl md:text-3xl text-dorado font-script mb-10 drop-shadow-md text-center px-4" data-i18n="modal_espera">¡No puedo esperar para celebrar contigo!</h3>
+            <h3 class="text-xl md:text-3xl text-dorado font-script mb-10 drop-shadow-md text-center px-4" data-i18n="modal_espera">Can't wait to celebrate with you!</h3>
             
             <!-- CONTENEDOR FLEX PRINCIPAL DEL CONTADOR -->
             <div class="flex items-start justify-center space-x-1 md:space-x-6 w-full max-w-full">
@@ -169,7 +169,7 @@
                         <div class="caja-numero flex items-center justify-center text-xl md:text-4xl w-7 h-10 md:w-14 md:h-16 font-bold" id="diasDecena">0</div>
                         <div class="caja-numero flex items-center justify-center text-xl md:text-4xl w-7 h-10 md:w-14 md:h-16 font-bold" id="diasUnidad">0</div>
                     </div>
-                    <span class="text-[9px] md:text-sm text-gray-400 mt-2 md:mt-3 uppercase tracking-widest" data-i18n="dias">Días</span>
+                    <span class="text-[9px] md:text-sm text-gray-400 mt-2 md:mt-3 uppercase tracking-widest" data-i18n="dias">Days</span>
                 </div>
                 
                 <span class="text-xl md:text-5xl text-dorado font-bold mt-1 md:mt-2 mx-0.5 md:mx-2">:</span>
@@ -180,7 +180,7 @@
                         <div class="caja-numero flex items-center justify-center text-xl md:text-4xl w-7 h-10 md:w-14 md:h-16 font-bold" id="horasDecena">0</div>
                         <div class="caja-numero flex items-center justify-center text-xl md:text-4xl w-7 h-10 md:w-14 md:h-16 font-bold" id="horasUnidad">0</div>
                     </div>
-                    <span class="text-[9px] md:text-sm text-gray-400 mt-2 md:mt-3 uppercase tracking-widest" data-i18n="horas">Horas</span>
+                    <span class="text-[9px] md:text-sm text-gray-400 mt-2 md:mt-3 uppercase tracking-widest" data-i18n="horas">Hours</span>
                 </div>
                 
                 <span class="text-xl md:text-5xl text-dorado font-bold mt-1 md:mt-2 mx-0.5 md:mx-2">:</span>
@@ -202,7 +202,7 @@
                         <div class="caja-numero flex items-center justify-center text-xl md:text-4xl w-7 h-10 md:w-14 md:h-16 font-bold" id="secDecena">0</div>
                         <div class="caja-numero flex items-center justify-center text-xl md:text-4xl w-7 h-10 md:w-14 md:h-16 font-bold" id="secUnidad">0</div>
                     </div>
-                    <span class="text-[9px] md:text-sm text-gray-400 mt-2 md:mt-3 uppercase tracking-widest" data-i18n="segundos">Segs</span>
+                    <span class="text-[9px] md:text-sm text-gray-400 mt-2 md:mt-3 uppercase tracking-widest" data-i18n="segundos">Secs</span>
                 </div>
             </div>
         </div>
@@ -210,31 +210,31 @@
         <!-- SECCIÓN 3: DETALLES DEL EVENTO -->
         <div class="w-full flex flex-col items-center justify-center min-h-[80vh] px-4 py-16 md:py-20 text-center relative">
             
-            <!-- FOTO GIGANTE -->
+            <!-- FOTO GIGANTE (Cambiada a .png por solicitud) -->
             <div class="flex justify-center mb-12 relative z-10 w-full">
                 <img src="quinceanera.png" alt="Quinceañera" class="w-full max-w-[280px] sm:max-w-md md:max-w-xl h-auto object-contain drop-shadow-[0_0_25px_rgba(212,175,55,0.4)]" onerror="this.style.display='none'">
             </div>
 
-            <!-- Bloque de Fecha -->
+            <!-- Bloque de Fecha (Inglés por defecto) -->
             <div class="w-full max-w-[300px] md:max-w-sm mx-auto border-t border-b border-dorado py-8 md:py-10 mb-12 relative z-10 flex flex-col items-center justify-center">
-                <p class="text-dorado font-bold tracking-[0.2em] md:tracking-[0.3em] text-base md:text-xl uppercase mb-1" data-i18n="fecha_dia">SÁBADO,</p>
-                <p class="text-dorado font-bold tracking-widest text-3xl md:text-5xl uppercase my-2 drop-shadow-sm w-full whitespace-nowrap" data-i18n="fecha_mes">13 DE JUNIO,</p>
+                <p class="text-dorado font-bold tracking-[0.2em] md:tracking-[0.3em] text-base md:text-xl uppercase mb-1" data-i18n="fecha_dia">SATURDAY,</p>
+                <p class="text-dorado font-bold tracking-widest text-3xl md:text-5xl uppercase my-2 drop-shadow-sm w-full whitespace-nowrap" data-i18n="fecha_mes">JUNE 13,</p>
                 <p class="text-dorado font-bold tracking-[0.2em] md:tracking-[0.3em] text-base md:text-xl uppercase mt-1 mb-5" data-i18n="fecha_ano">2026</p>
                 
-                <p class="text-gray-300 tracking-[0.1em] md:tracking-[0.2em] text-base md:text-lg" data-i18n="fecha_hora">A LAS 6:00 PM</p>
+                <p class="text-gray-300 tracking-[0.1em] md:tracking-[0.2em] text-base md:text-lg" data-i18n="fecha_hora">AT 6:00 PM</p>
             </div>
 
             <!-- Dirección -->
             <div class="mb-10 z-10 px-2">
-                <p class="text-dorado font-script text-4xl md:text-6xl mb-4 drop-shadow-md" data-i18n="titulo_lugar">Ubicación</p>
+                <p class="text-dorado font-script text-4xl md:text-6xl mb-4 drop-shadow-md" data-i18n="titulo_lugar">Location</p>
                 <p class="text-gray-300 text-base md:text-lg leading-loose tracking-wide">1240 Demoret Rd,<br>Columbus OH, 43204</p>
             </div>
 
             <!-- Código de Vestimenta -->
             <div class="mb-14 z-10 px-2">
-                <p class="text-dorado font-bold tracking-widest uppercase mb-3 text-sm md:text-base" data-i18n="codigo_vestimenta">Código de Vestimenta</p>
-                <p class="text-gray-300 text-base md:text-lg" data-i18n="formal">Formal / Elegante</p>
-                <p class="text-xs md:text-sm mt-2 text-gray-500 italic" data-i18n="no_colores">(Reservar color de la quinceañera "ROJO")</p>
+                <p class="text-dorado font-bold tracking-widest uppercase mb-3 text-sm md:text-base" data-i18n="codigo_vestimenta">Dress Code</p>
+                <p class="text-gray-300 text-base md:text-lg" data-i18n="formal">Formal / Elegant</p>
+                <p class="text-xs md:text-sm mt-2 text-gray-500 italic" data-i18n="no_colores">(Please avoid the Quinceañera's colors)</p>
             </div>
             
             <!-- BOTONES -->
@@ -242,7 +242,7 @@
                 
                 <!-- Botón Ubicación -->
                 <a href="https://maps.google.com/?q=1240+Demoret+Rd,+Columbus+OH,+43204" target="_blank" class="w-full hover:scale-105 transition-transform duration-300">
-                    <img src="boton-ubicacion.png" alt="Ubicación" class="w-full h-auto object-contain drop-shadow-lg" onerror="this.outerHTML='<div class=\'bg-transparent border-2 border-dorado text-dorado py-4 rounded-full font-bold tracking-widest uppercase text-sm\'>Ver Ubicación</div>'">
+                    <img src="boton-ubicacion.png" alt="Ubicación" class="w-full h-auto object-contain drop-shadow-lg" onerror="this.outerHTML='<div class=\'bg-transparent border-2 border-dorado text-dorado py-4 rounded-full font-bold tracking-widest uppercase text-sm\'>View Location</div>'">
                 </a>
 
                 <!-- Divisor -->
@@ -254,47 +254,47 @@
 
                 <!-- Botón Confirmación / RSVP -->
                 <button onclick="abrirModal()" class="w-full hover:scale-105 transition-transform duration-300">
-                    <img src="boton-confirmar.png" alt="RSVP" class="w-full h-auto object-contain drop-shadow-lg" onerror="this.outerHTML='<div class=\'bg-dorado text-black py-4 rounded-full font-bold tracking-widest uppercase text-sm shadow-[0_0_15px_rgba(212,175,55,0.4)]\'>Confirmar Asistencia</div>'">
+                    <img src="boton-confirmar.png" alt="RSVP" class="w-full h-auto object-contain drop-shadow-lg" onerror="this.outerHTML='<div class=\'bg-dorado text-black py-4 rounded-full font-bold tracking-widest uppercase text-sm shadow-[0_0_15px_rgba(212,175,55,0.4)]\'>RSVP</div>'">
                 </button>
 
             </div>
         </div>
 
         <div class="w-full py-6 text-center bg-black border-t border-gray-900 mt-6">
-            <p class="text-[10px] md:text-xs text-gray-600 tracking-widest">DISEÑADO CON ♥ PARA NICOLE</p>
+            <p class="text-[10px] md:text-xs text-gray-600 tracking-widest" data-i18n="footer">DESIGNED WITH ♥ FOR NICOLE</p>
         </div>
     </div>
 
-    <!-- MODAL DE RSVP -->
+    <!-- MODAL DE RSVP (Inglés por defecto) -->
     <div id="modalRSVP" class="fixed inset-0 z-[100] bg-black bg-opacity-95 hidden items-center justify-center p-4">
         <div class="bg-gray-900 border border-dorado rounded-xl w-full max-w-md p-6 relative">
             <button onclick="cerrarModal()" class="absolute top-3 right-3 text-gray-400 hover:text-white">
                 <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
             </button>
 
-            <h3 class="text-dorado text-lg md:text-xl font-bold mb-4 tracking-widest text-center" data-i18n="modal_titulo">CONFIRMACIÓN</h3>
+            <h3 class="text-dorado text-lg md:text-xl font-bold mb-4 tracking-widest text-center" data-i18n="modal_titulo">RSVP</h3>
             
             <div id="step1" class="text-center">
-                <p class="text-gray-300 text-sm mb-4" data-i18n="modal_instruccion">Ingresa tu número de teléfono para buscar tu invitación.</p>
-                <input type="tel" id="inputTelefono" placeholder="Ej: 6141234567" class="w-full bg-black border border-gray-600 rounded p-3 text-white text-center mb-4 focus:border-dorado outline-none">
-                <button onclick="verificarInvitado()" class="w-full bg-dorado text-black font-bold py-3 rounded hover:bg-yellow-500 transition" data-i18n="modal_btn_buscar">Buscar Invitación</button>
+                <p class="text-gray-300 text-sm mb-4" data-i18n="modal_instruccion">Enter your phone number to find your invitation.</p>
+                <input type="tel" id="inputTelefono" placeholder="Ex: 6141234567" class="w-full bg-black border border-gray-600 rounded p-3 text-white text-center mb-4 focus:border-dorado outline-none">
+                <button onclick="verificarInvitado()" class="w-full bg-dorado text-black font-bold py-3 rounded hover:bg-yellow-500 transition" data-i18n="modal_btn_buscar">Find Invitation</button>
                 <div id="loading1" class="hidden justify-center mt-4"><div class="loader"></div></div>
                 <p id="errorMsg1" class="text-red-500 text-sm mt-3 hidden"></p>
             </div>
 
             <div id="step2" class="hidden text-center">
-                <p class="text-lg text-white mb-2"><span data-i18n="modal_hola">¡Hola</span> <strong id="nombreInvitado" class="text-dorado"></strong>!</p>
-                <p class="text-gray-300 text-sm mb-6"><span data-i18n="modal_tienes">Tienes</span> <strong id="pasesTotales" class="text-white text-lg"></strong> <span data-i18n="modal_pases">pases asignados. ¿Asistirás al evento?</span></p>
+                <p class="text-lg text-white mb-2"><span data-i18n="modal_hola">Hello</span> <strong id="nombreInvitado" class="text-dorado"></strong>!</p>
+                <p class="text-gray-300 text-sm mb-6"><span data-i18n="modal_tienes">You have</span> <strong id="pasesTotales" class="text-white text-lg"></strong> <span data-i18n="modal_pases">passes. Will you be attending?</span></p>
                 
                 <div class="flex gap-4 justify-center mb-6">
-                    <button onclick="setAsistencia('No')" class="w-1/2 border border-red-500 text-red-500 py-2 rounded hover:bg-red-500 hover:text-white transition" data-i18n="modal_btn_no">No podré</button>
-                    <button onclick="setAsistencia('Sí')" class="w-1/2 bg-dorado text-black py-2 rounded hover:bg-yellow-500 transition font-bold" data-i18n="modal_btn_si">¡Sí, asistiré!</button>
+                    <button onclick="setAsistencia('No')" class="w-1/2 border border-red-500 text-red-500 py-2 rounded hover:bg-red-500 hover:text-white transition" data-i18n="modal_btn_no">Regretfully No</button>
+                    <button onclick="setAsistencia('Sí')" class="w-1/2 bg-dorado text-black py-2 rounded hover:bg-yellow-500 transition font-bold" data-i18n="modal_btn_si">Yes, I'll be there!</button>
                 </div>
 
                 <div id="divCantidadPases" class="hidden bg-black p-4 rounded border border-gray-700">
-                    <label class="block text-gray-300 text-sm mb-2" data-i18n="modal_cuantos">¿Cuántas personas asistirán en total?</label>
+                    <label class="block text-gray-300 text-sm mb-2" data-i18n="modal_cuantos">How many people will attend?</label>
                     <select id="selectPases" class="w-full bg-gray-800 text-white border border-gray-600 rounded p-2 outline-none mb-4 focus:border-dorado"></select>
-                    <button onclick="enviarConfirmacion()" class="w-full border border-dorado text-dorado font-bold py-2 rounded hover:bg-dorado hover:text-black transition" data-i18n="modal_btn_enviar">Enviar Confirmación</button>
+                    <button onclick="enviarConfirmacion()" class="w-full border border-dorado text-dorado font-bold py-2 rounded hover:bg-dorado hover:text-black transition" data-i18n="modal_btn_enviar">Submit RSVP</button>
                 </div>
 
                 <div id="loading2" class="hidden justify-center mt-4"><div class="loader"></div></div>
@@ -302,9 +302,9 @@
 
             <div id="step3" class="hidden text-center py-6">
                 <svg class="w-16 h-16 text-green-500 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
-                <p class="text-white text-lg font-bold" data-i18n="modal_exito">¡Gracias por responder!</p>
-                <p class="text-gray-400 text-sm mt-2" data-i18n="modal_exito_sub">Hemos guardado tu respuesta.</p>
-                <button onclick="cerrarModal()" class="mt-6 border border-gray-500 text-gray-300 py-2 px-6 rounded hover:bg-gray-800" data-i18n="modal_btn_cerrar">Cerrar</button>
+                <p class="text-white text-lg font-bold" data-i18n="modal_exito">Thank you for replying!</p>
+                <p class="text-gray-400 text-sm mt-2" data-i18n="modal_exito_sub">We have saved your response.</p>
+                <button onclick="cerrarModal()" class="mt-6 border border-gray-500 text-gray-300 py-2 px-6 rounded hover:bg-gray-800" data-i18n="modal_btn_cerrar">Close</button>
             </div>
         </div>
     </div>
@@ -333,7 +333,8 @@
                 "modal_cuantos": "¿Cuántas personas asistirán en total?",
                 "modal_btn_enviar": "Enviar Confirmación",
                 "modal_exito": "¡Gracias por responder!", "modal_exito_sub": "Hemos guardado tu respuesta.",
-                "modal_btn_cerrar": "Cerrar"
+                "modal_btn_cerrar": "Cerrar",
+                "footer": "DISEÑADO CON ♥ PARA NICOLE"
             },
             en: {
                 "sello-top": "MY", "sello-bot": "15th",
@@ -357,16 +358,19 @@
                 "modal_cuantos": "How many people will attend?",
                 "modal_btn_enviar": "Submit RSVP",
                 "modal_exito": "Thank you for replying!", "modal_exito_sub": "We have saved your response.",
-                "modal_btn_cerrar": "Close"
+                "modal_btn_cerrar": "Close",
+                "footer": "DESIGNED WITH ♥ FOR NICOLE"
             }
         };
 
-        let idiomaActual = 'es';
+        // IDIOMA POR DEFECTO AHORA ES INGLÉS
+        let idiomaActual = 'en';
         const btnIdioma = document.getElementById('btnIdioma');
 
         function cambiarIdioma() {
             idiomaActual = idiomaActual === 'es' ? 'en' : 'es';
-            btnIdioma.innerText = idiomaActual === 'es' ? 'EN' : 'ES';
+            // LÓGICA DEL BOTÓN: Si está en inglés, el botón dice ESPAÑOL, y viceversa
+            btnIdioma.innerText = idiomaActual === 'es' ? 'ENGLISH' : 'ESPAÑOL';
             
             document.querySelectorAll('[data-i18n]').forEach(el => {
                 const key = el.getAttribute('data-i18n');
